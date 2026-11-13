@@ -1,0 +1,74 @@
+/* Ragbag's colors: amber on warm stone, like the app (ui/v1/src/app.css in the ragbag repository). */
+:root {
+  --ifm-color-primary: #b45309;
+  --ifm-color-primary-dark: #a24b08;
+  --ifm-color-primary-darker: #994607;
+  --ifm-color-primary-darkest: #7e3a06;
+  --ifm-color-primary-light: #c65b0a;
+  --ifm-color-primary-lighter: #cf5f0a;
+  --ifm-color-primary-lightest: #ec6d0c;
+  --ifm-background-color: #fafaf9;
+  --ifm-navbar-background-color: #fafaf9;
+  --ifm-footer-background-color: #1c1917;
+  --ifm-font-family-base: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-code-font-size: 92%;
+  --ifm-heading-font-weight: 700;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  --rb-surface: #ffffff;
+  --rb-border: #e7e5e4;
+  --rb-muted: #57534e;
+  --rb-hero: linear-gradient(160deg, #fffbeb 0%, #fef3c7 45%, #fafaf9 100%);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #fbbf24;
+  --ifm-color-primary-dark: #fab50c;
+  --ifm-color-primary-darker: #f0ac05;
+  --ifm-color-primary-darkest: #c68e04;
+  --ifm-color-primary-light: #fbc93c;
+  --ifm-color-primary-lighter: #fccd48;
+  --ifm-color-primary-lightest: #fcdb6d;
+  --ifm-background-color: #1c1917;
+  --ifm-navbar-background-color: #1c1917;
+  --ifm-footer-background-color: #0c0a09;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  --rb-surface: #292524;
+  --rb-border: #44403c;
+  --rb-muted: #a8a29e;
+  --rb-hero: linear-gradient(160deg, #292524 0%, #211d1b 50%, #1c1917 100%);
+}
+
+/* Infima's dark footer is blue-gray; keep it stone */
+.footer--dark {
+  --ifm-footer-background-color: #1c1917;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #0c0a09;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--rb-border);
+  box-shadow: none;
+}
+
+.navbar-app-link {
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1c1917 !important;
+  font-weight: 600;
+}
+
+.navbar-app-link:hover {
+  background: #fbbf24;
+  text-decoration: none;
+}
+
+/* The external link icon looks odd inside the button */
+.navbar-app-link svg {
+  display: none;
+}

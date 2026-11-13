@@ -1,0 +1,5 @@
+{
+  "label": "Self-hosting",
+  "position": 3,
+  "link": {"type": "generated-index", "description": "Run Ragbag on your own server: installation, configuration and operation."}
+}
