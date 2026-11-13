@@ -1,0 +1,28 @@
+# static-web-server (the container's web server); TLS and the domain are the job of the proxy in front of it.
+[general]
+host = "0.0.0.0"
+port = 8080
+root = "/public"
+compression = true
+page404 = "/public/404.html"
+cache-control-headers = true
+health = true
+log-level = "warn"
+
+[advanced]
+
+# Links from before the app moved to app.ragbag.dev (it no longer has the /app prefix either)
+[[advanced.redirects]]
+source = "/app"
+destination = "https://app.ragbag.dev/"
+kind = 301
+
+[[advanced.redirects]]
+source = "/app/{**}"
+destination = "https://app.ragbag.dev/$1"
+kind = 301
+
+[[advanced.redirects]]
+source = "/api/{**}"
+destination = "https://app.ragbag.dev/api/$1"
+kind = 301

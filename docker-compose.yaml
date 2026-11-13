@@ -1,4 +1,4 @@
-# Next to Ragbag on the VPS; the Caddy in front proxies ragbag.dev to 127.0.0.1:8081.
+# The site in its own container; the proxy in front sends ragbag.dev to 127.0.0.1:8081.
 services:
   site:
     build: .
@@ -8,6 +8,3 @@ services:
     ports:
       - "127.0.0.1:8081:8080"
     read_only: true
-    tmpfs:
-      - /config
-      - /data

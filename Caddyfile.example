@@ -1,11 +1,6 @@
-# Serves the built site inside the container; TLS and the domain are the job of the Caddy in front of it.
-{
-	admin off
-	auto_https off
-}
-
-:8080 {
-	root * /srv
+# For a Caddy on the host serving the built files directly (see README, "Deployment").
+ragbag.dev {
+	root * /var/www/ragbag-site
 	encode zstd gzip
 
 	# Links from before the app moved to app.ragbag.dev (it no longer has the /app prefix either)
@@ -15,15 +10,16 @@
 	}
 	redir /api/* https://app.ragbag.dev{uri} permanent
 
-	# Docusaurus builds /docs/api as docs/api.html (trailingSlash: false)
-	try_files {path} {path}.html {path}/index.html
-	file_server
-
 	# File names of scripts and styles carry a hash, they never change
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
 
+	file_server
 	handle_errors 404 {
 		rewrite * /404.html
 		file_server
 	}
+}
+
+www.ragbag.dev {
+	redir https://ragbag.dev{uri} permanent
 }

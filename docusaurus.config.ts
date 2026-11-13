@@ -18,7 +18,8 @@ const config: Config = {
 
   url: 'https://ragbag.dev',
   baseUrl: '/',
-  trailingSlash: false,
+  // /docs/api/ is docs/api/index.html: every static file server finds it without extra rules
+  trailingSlash: true,
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',

@@ -21,32 +21,37 @@ npm run serve      # serve build/ locally
 
 ## Deployment
 
-`npm run build` produces plain static files. The container (`Dockerfile`) builds them and serves them with Caddy
-on port 8080, including compression, long caching of the hashed assets, the 404 page and redirects of old app
-links (`/app/…`, `/api/…`) to app.ragbag.dev (`Caddyfile`).
+`npm run build` produces plain static files (`/docs/api/` is `docs/api/index.html`, so any web server finds
+them). Old app links (`/app/…`, `/api/…`) are sent on to app.ragbag.dev in both setups.
 
-On the server, next to Ragbag:
+### Caddy on the host (recommended)
+
+Build the files with the container's build stage – no Node on the server – and let Caddy serve them:
 
 ```bash
-git clone <this repository> /opt/docker-services/ragbag-site && cd /opt/docker-services/ragbag-site
-docker compose up -d --build        # listens on 127.0.0.1:8081
-git pull && docker compose up -d --build   # update
+git clone <this repository> /opt/ragbag-site && cd /opt/ragbag-site
+docker build --target build -t ragbag-site-build .
+docker run --rm -v /var/www/ragbag-site:/out ragbag-site-build   # replaces the files in /var/www/ragbag-site
 ```
 
-The Caddy in front takes care of the domain and TLS:
+The `ragbag.dev` block for the Caddyfile is in [`Caddyfile.example`](Caddyfile.example) (compression, long
+caching of the hashed assets, the 404 page, redirects); reload Caddy afterwards. Updates: `git pull` and the two
+`docker` commands again, no reload needed. Building locally and `rsync -a --delete build/ server:/var/www/ragbag-site/`
+works as well.
+
+### Container
+
+An image of about 8 MB ([static-web-server](https://static-web-server.net), configured in `sws.toml`):
+
+```bash
+docker compose up -d --build        # listens on 127.0.0.1:8081
+```
 
 ```text
 ragbag.dev {
     reverse_proxy 127.0.0.1:8081
 }
-
-www.ragbag.dev {
-    redir https://ragbag.dev{uri} permanent
-}
 ```
-
-Without a container, copy `build/` to the server and use the `:8080` block of `Caddyfile` with `root` pointing
-there.
 
 ## Content
 
