@@ -16,7 +16,7 @@ from its working directory; variables set in the environment always win.
 | `JWT_SECRET`           | Signs the login tokens and encrypts two-factor secrets, at least 32 characters. **Required** | – |
 | `DATABASE_URL`         | `sqlite:<file>` or `postgres://user:password@host:5432/db?sslmode=disable` | `sqlite:data/ragbag.db` (Docker: `/data/ragbag.db`) |
 | `RAGBAG_ADDR`          | HTTP address                                                                | `:8080`                 |
-| `PUBLIC_URL`           | Address of the instance for links in emails and chat previews, e.g. `https://ragbag.example.com` | – |
+| `PUBLIC_URL`           | Address of the instance for links in emails and chat previews, e.g. `https://ragbag.example.com`; required with email and single sign-on | – |
 | `ADMIN_USERS`          | Comma-separated usernames of the instance admins                           | – (the account of the first start) |
 | `DATA_DIR`             | Initial admin password, legal pages (`legal/`), backups                     | the SQLite file's directory (Docker: `/data`) |
 | `REGISTRATION_ENABLED` | Whether anybody can register; when off, only with an admin's invite         | `true`                  |
@@ -40,6 +40,7 @@ recovery code.
 | Topic                         | Variables                                                    |
 |-------------------------------|--------------------------------------------------------------|
 | [Email](email.md)             | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_TLS` |
+| [Single sign-on](single-sign-on.md) | `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_NAME`, `OIDC_AUTO_REGISTER`, `OIDC_ONLY` |
 | [Backups](backups.md)         | `BACKUP_KEEP`, `BACKUP_INTERVAL_HOURS`, `BACKUP_DIR`         |
 | [Logs](logs.md)               | `LOG_LEVEL`, `LOG_FILE`, `LOG_FORMAT`, `LOG_MAX_SIZE_MB`, `LOG_MAX_FILES`, `LOG_MAX_AGE_DAYS`, `LOG_ANONYMIZE_IP` |
 | [Public instances](public-instance.md) | `QUOTA_*`, `PLANS_ENABLED`, `QUOTA_PRO_*`, `PLANS_FREE_API_TOKENS`, `SUPPORT_URL`, `IMPRINT_URL`, `PRIVACY_URL`, `TERMS_URL` |

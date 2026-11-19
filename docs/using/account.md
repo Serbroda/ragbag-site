@@ -17,6 +17,13 @@ Your username is how you sign in. A display name (optional) is what others see n
 Change it in the settings. On instances with email, *Forgot your password?* on the sign-in page mails a reset
 link. Without email, an admin of the instance creates a one-time reset link for you.
 
+## Single sign-on
+
+If your instance offers it, *Sign in with …* on the sign-in page uses your login there (Authentik, Pocket ID, …).
+To use it with an account you already have, sign in with your password once and connect it under *Settings →
+Security*. Accounts created this way have no password until you set one there; it confirms changes like deleting
+the account. Signing in with the provider uses its two-factor authentication, not Ragbag's.
+
 ## Two-factor authentication
 
 Turn it on under *Settings → Security* with any authenticator app (TOTP). You get ten recovery codes for a lost

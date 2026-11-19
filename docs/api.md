@@ -5,7 +5,8 @@ title: API
 
 # API
 
-Everything the app does goes through the REST API under `/api/v1`, described in
+Everything the app does goes through the REST API under `/api/v1`: every endpoint is in the
+[API reference](pathname:///api/reference), generated from
 [`openapi/openapi.yaml`](https://github.com/Serbroda/ragbag/blob/main/openapi/openapi.yaml). Scripts and apps use
 it with a **personal API token** from *Settings → Apps & API*, sent as `Authorization: Bearer rb_…`:
 
@@ -25,7 +26,8 @@ curl -H "Authorization: Bearer $TOKEN" -H "Content-Type: text/html" \
   --data-binary @bookmarks.html "$URL/collections/<collection>/import?preview=true"
 ```
 
-On your own instance replace `app.ragbag.dev` with its address.
+On your own instance replace `app.ragbag.dev` with its address. It serves the API description of exactly its
+version at `/api/openapi.yaml` – import it into Postman, Bruno or a code generator.
 
 ## What tokens may do
 

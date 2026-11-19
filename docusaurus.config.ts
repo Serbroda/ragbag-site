@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import type {ScalarOptions} from '@scalar/docusaurus';
 
 // The project's website: the landing page at the root, the documentation below /docs.
 // The app (app.ragbag.dev) and self-hosted instances know nothing of it.
@@ -49,6 +50,32 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    [
+      // The API reference from static/openapi.yaml (npm run sync-api), read only: trying requests against an
+      // instance would need its CORS_ALLOWED_ORIGINS and people's tokens typed into a website
+      '@scalar/docusaurus',
+      {
+        label: 'API reference',
+        route: '/api/reference',
+        showNavLink: false,
+        // Pinned instead of the latest release the plugin loads by default
+        cdn: 'https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.76.3',
+        configuration: {
+          url: '/openapi.yaml',
+          hideTestRequestButton: true,
+          hideClientButton: true,
+          hideModels: true,
+          defaultHttpClient: {targetKey: 'shell', clientKey: 'curl'},
+          // Neither Scalar's own toolbar (SDKs, deploying) nor its AI chat
+          showDeveloperTools: 'never',
+          agent: {disabled: true},
+          metaData: {title: 'API reference · Ragbag'},
+        },
+      } satisfies ScalarOptions,
+    ],
+  ],
+
   themeConfig: {
     image: 'img/og-image.png',
     colorMode: {
@@ -62,6 +89,7 @@ const config: Config = {
       },
       items: [
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs'},
+        {to: '/api/reference', label: 'API', position: 'left'},
         {href: repo, label: 'GitHub', position: 'right'},
         {href: app, label: 'Open app', position: 'right', className: 'navbar-app-link'},
       ],
