@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: Configuration
+description: "Every environment variable of a self-hosted Ragbag instance: the basics, sessions and security, and everything else from quotas to logging."
 ---
 
 # Configuration

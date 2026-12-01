@@ -57,3 +57,14 @@ ragbag.dev {
 
 The docs follow the README of the app repository; when a feature or setting changes there, update the page here
 as well. Legal pages (imprint, privacy policy) are linked from the app's `/legal/…` pages.
+
+## Search engines
+
+Docusaurus writes the title, canonical address, social preview and `sitemap.xml` (named in `static/robots.txt`)
+by itself. By hand:
+
+- every page in `docs/` has a `description` in its front matter (up to about 160 characters, what the page
+  answers) – without one the first line of the text is cut off for it
+- the landing page sets its own title and description and describes Ragbag as schema.org JSON-LD
+  (`structuredData` in `src/pages/index.tsx`)
+- the API reference gets its title and description in `src/theme/Layout` (the Scalar plugin sets none)

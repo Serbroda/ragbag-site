@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: First start and updates
+description: "The first start of a self-hosted Ragbag instance: the admin account and the setup, and how to update Ragbag later."
 ---
 
 # First start and updates

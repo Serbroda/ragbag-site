@@ -1,6 +1,7 @@
 ---
 sidebar_position: 8
 title: Public instances
+description: "Running a public Ragbag instance: quotas, Free and Pro plans, moderation of accounts and reported links, imprint, privacy policy and terms."
 ---
 
 # Public instances

@@ -22,7 +22,18 @@ source = "/app/{**}"
 destination = "https://app.ragbag.dev/$1"
 kind = 301
 
+# Only the app's own paths below /api: /api/reference is a page of this site
 [[advanced.redirects]]
-source = "/api/{**}"
-destination = "https://app.ragbag.dev/api/$1"
+source = "/api/v1/{**}"
+destination = "https://app.ragbag.dev/api/v1/$1"
+kind = 301
+
+[[advanced.redirects]]
+source = "/api/auth/{**}"
+destination = "https://app.ragbag.dev/api/auth/$1"
+kind = 301
+
+[[advanced.redirects]]
+source = "/api/app/{**}"
+destination = "https://app.ragbag.dev/api/app/$1"
 kind = 301

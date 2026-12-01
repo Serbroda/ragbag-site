@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: Saving and importing
+description: "Save links from anywhere with the installed app or the bookmarklet, import bookmarks from Chrome, Firefox, Safari, Pocket or Raindrop and export your collections."
 ---
 
 # Saving and importing

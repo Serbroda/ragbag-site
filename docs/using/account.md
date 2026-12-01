@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: Your account
+description: "Your Ragbag account: display name, password, single sign-on, two-factor authentication, the PIN for locked collections, API tokens and deleting the account."
 ---
 
 # Your account

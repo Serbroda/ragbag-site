@@ -2,6 +2,7 @@
 sidebar_position: 1
 slug: /
 title: What is Ragbag?
+description: "Ragbag is an open source bookmark manager for groups: spaces with members and roles, nested collections and public links – hosted or self-hosted."
 ---
 
 # What is Ragbag?

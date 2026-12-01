@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
@@ -58,7 +59,7 @@ function Hero({app}: {app: string}) {
         <img className={styles.heroLogo} src="/img/logo.svg" alt="" width={88} height={88} />
         <h1 className={styles.heroTitle}>Links for you and your people</h1>
         <p className={styles.heroText}>
-          Most bookmark tools are made for one person. Ragbag is made for collecting links <em>together</em> – a
+          Most bookmark managers are made for one person. Ragbag is made for collecting links <em>together</em> – a
           shared list for your family, a reading list with friends, gift ideas nobody else sees or the start page
           of your team. Use it right away, or host it yourself.
         </p>
@@ -641,13 +642,66 @@ function TwoWays({app}: {app: string}) {
   );
 }
 
+// What search engines show: the name first, then what it is in the words people search for.
+const pageTitle = 'Ragbag – Shared bookmark manager, open source and self-hosted';
+const pageDescription =
+  'An open source bookmark manager for groups: collect and share links with family, friends or your team. Free at app.ragbag.dev, or self-hosted with Docker.';
+
+// schema.org description of the site and the app (JSON-LD), so search engines know what Ragbag is
+function structuredData(url: string, app: string, repo: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${url}/#website`,
+        url: `${url}/`,
+        name: 'Ragbag',
+        description: pageDescription,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${url}/#app`,
+        name: 'Ragbag',
+        url: `${url}/`,
+        description: pageDescription,
+        image: `${url}/img/og-image.png`,
+        applicationCategory: 'ProductivityApplication',
+        applicationSubCategory: 'Bookmark manager',
+        operatingSystem: 'Web, Linux, Docker',
+        installUrl: app,
+        downloadUrl: repo,
+        sameAs: [repo],
+        license: 'https://opensource.org/license/mit',
+        isAccessibleForFree: true,
+        offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'},
+        featureList: [
+          'Shared spaces with members and roles',
+          'Private collections',
+          'Public links to collections',
+          'Smart collections',
+          'News feeds (RSS and Atom)',
+          'Import of browser bookmarks',
+          'REST API',
+          'Self-hosting on SQLite or PostgreSQL',
+        ],
+      },
+    ],
+  };
+}
+
 export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const app = siteConfig.customFields?.app as string;
+  const repo = siteConfig.customFields?.repo as string;
   return (
-    <Layout
-      title="Links for you and your people"
-      description="Ragbag is an open source place to collect and share links with your family, friends and team – hosted or self-hosted.">
+    <Layout description={pageDescription}>
+      <Head>
+        <title>{pageTitle}</title>
+        <meta property="og:title" content={pageTitle} />
+        <script type="application/ld+json">{JSON.stringify(structuredData(siteConfig.url, app, repo))}</script>
+      </Head>
       <Hero app={app} />
       <main>
         <Highlights />

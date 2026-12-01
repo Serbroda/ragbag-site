@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: API
+description: "Use the Ragbag REST API from scripts and apps: personal API tokens, what they may do, examples with curl and the full OpenAPI reference."
 ---
 
 # API

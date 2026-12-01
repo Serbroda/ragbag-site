@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: Installation
+description: "Install Ragbag, the self-hosted bookmark manager, with Docker Compose, as a systemd service or from source – a single Go binary on SQLite or PostgreSQL."
 ---
 
 # Installation

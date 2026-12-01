@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: Email
+description: "Connect Ragbag to a mail server (SMTP) for confirming new accounts and resetting passwords, and test it with an email to yourself."
 ---
 
 # Email

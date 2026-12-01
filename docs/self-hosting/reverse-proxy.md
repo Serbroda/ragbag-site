@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: Reverse proxy
+description: "Run Ragbag behind Caddy, nginx proxy manager or Traefik: the proxy configuration, security headers and rate limits."
 ---
 
 # Reverse proxy

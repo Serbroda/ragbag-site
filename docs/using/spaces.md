@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: Spaces and people
+description: "Spaces bring people and their links together: roles, invite links, the personal space bar, what's new since your last visit and posting new links to Discord."
 ---
 
 # Spaces and people

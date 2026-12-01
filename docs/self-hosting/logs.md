@@ -1,6 +1,7 @@
 ---
 sidebar_position: 7
 title: Logs and monitoring
+description: "What Ragbag logs and how to rotate it, the health endpoint for monitoring and help with common problems."
 ---
 
 # Logs and monitoring

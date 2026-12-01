@@ -1,6 +1,7 @@
 ---
 sidebar_position: 6
 title: Backups
+description: "Back up and restore a whole Ragbag instance in one file, automatically or by hand, and move between servers or between SQLite and PostgreSQL."
 ---
 
 # Backups

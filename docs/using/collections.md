@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: Collections and links
+description: "Collections and links in Ragbag: search and tags, private and PIN-locked collections, public links, smart collections, headlines from news feeds, dashboard and trash."
 ---
 
 # Collections and links

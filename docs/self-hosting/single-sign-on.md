@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5.5
 title: Single sign-on
+description: "Sign in to Ragbag with OpenID Connect: Authentik, Authelia, Keycloak, Pocket ID, Tinyauth and others – setup, accounts and single sign-on only."
 ---
 
 # Single sign-on
