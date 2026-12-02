@@ -36,6 +36,16 @@ recovery code.
 | `ACCESS_TOKEN_MINUTES`  | Lifetime of access tokens                                           | `15`               |
 | `REFRESH_TOKEN_MINUTES` | How long you stay signed in                                         | `20160` (14 days)  |
 
+## Dead links
+
+Ragbag checks saved links in the background and flags the ones that are gone or unreachable (see
+[Broken links](../using/collections.md#broken-links)).
+
+| Variable                      | Description                                                         | Default            |
+|-------------------------------|---------------------------------------------------------------------|--------------------|
+| `LINK_CHECK_ENABLED`          | Check links and flag the dead ones; off means the instance never contacts the bookmarked sites | `true` |
+| `LINK_CHECK_INTERVAL_MINUTES` | How often each link is rechecked at most                            | `10080` (7 days)   |
+
 ## Everything else
 
 | Topic                         | Variables                                                    |

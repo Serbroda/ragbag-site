@@ -37,7 +37,8 @@ New spaces start with a **random planet** as logo – roll another one or upload
 ## What's new
 
 A dot on spaces and collections marks links others added since your last visit, and the bell lists the latest
-additions. React to links with a small set of **emojis** – there are deliberately no comments.
+additions. For members who may edit links, the bell also lists the space's [broken links](collections.md#broken-links).
+React to links with a small set of **emojis** – there are deliberately no comments.
 
 When a space has a **welcome message**, new members see it the first time they open the space, and later via the
 space menu.

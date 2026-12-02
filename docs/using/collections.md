@@ -20,6 +20,14 @@ their own preview; you can also set your **own preview image** (upload or addres
 - Sort links (newest, oldest, name, domain) and narrow them down with tag chips.
 - Choose how links look – cards with preview images, compact cards or a dense list – per device.
 
+## Broken links
+
+Ragbag checks your saved links in the background and marks the ones that no longer work: a small amber warning on
+the card means the page is gone or could not be reached. Links a site only hides from bots (a login wall, a rate
+limit) are not flagged, and a link is only marked after it has failed several checks in a row, so a short hiccup
+does not count. Members who may edit links also find all broken links of a space together behind the **bell** in
+the header, so they are easy to track down and fix.
+
 ## Search
 
 The search covers titles, addresses, descriptions and tags. Links have to match every word, `#tag` finds exactly
