@@ -61,6 +61,11 @@ Cards of news sites, blogs or patch notes can show the latest headlines of their
 page), optionally only those containing certain words. A **Headlines** section on the dashboard merges them into
 one list, newest first.
 
+Turn this on when **adding** a link or later when editing it: switch on *Show the latest headlines* and, if the
+feed is not found on the page automatically, press **Find feed** to look it up. You can give the feed itself or a
+page that links to one; Find feed shows the feed's title and its newest entries so you can check it is the right
+one before saving.
+
 ## Favorites and dashboard
 
 Every space has a personal **dashboard**: arrange sections of hand-picked links, favorites, recently added links
