@@ -31,6 +31,10 @@ Turn it on under *Settings → Security* with any authenticator app (TOTP). You 
 phone – keep them somewhere safe. Password reset links never get around it. If you lost both app and codes, the
 admin of your instance can reset it.
 
+An instance may ask its admins to use it (`ADMIN_2FA_REQUIRED`, see
+[Configuration](../self-hosting/configuration.md#two-factor-authentication-for-admins)): a notice then names the
+day by which to turn it on, and afterwards the administration stays closed until it is on.
+
 ## PIN
 
 The PIN (4–8 digits) locks and unlocks [locked collections](collections.md#locked-collections). Five wrong

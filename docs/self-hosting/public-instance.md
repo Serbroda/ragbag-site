@@ -9,6 +9,9 @@ description: "Running a public Ragbag instance: quotas, Free and Pro plans, mode
 What an instance open to everybody on the internet needs: limits, moderation and legal pages. A private instance
 for family and friends can skip all of this.
 
+Protect the admin accounts as well: with `ADMIN_2FA_REQUIRED=true` the administration needs
+[two-factor authentication](configuration.md#two-factor-authentication-for-admins).
+
 ## Quotas
 
 Unlimited unless set. Reaching one answers with a message the app shows.

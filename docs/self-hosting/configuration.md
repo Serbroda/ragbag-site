@@ -35,6 +35,27 @@ recovery code.
 | `CORS_ALLOWED_ORIGINS`  | Comma-separated origins of frontends served elsewhere (dev server)  | –                  |
 | `ACCESS_TOKEN_MINUTES`  | Lifetime of access tokens                                           | `15`               |
 | `REFRESH_TOKEN_MINUTES` | How long you stay signed in                                         | `20160` (14 days)  |
+| `ADMIN_2FA_REQUIRED`    | Instance admins need two-factor authentication for everything only admins may do | `false` |
+| `ADMIN_2FA_GRACE_DAYS`  | Days an admin without it gets to set it up, counted from their next visit; `0` for none | `7` |
+
+### Two-factor authentication for admins
+
+An admin account can create reset links for every account and download the whole instance as a backup, so a
+guessed admin password opens everything. With `ADMIN_2FA_REQUIRED=true` those powers need
+[two-factor authentication](../using/account.md#two-factor-authentication):
+
+- An admin who has not turned it on gets `ADMIN_2FA_GRACE_DAYS` to do so. Until that day a notice below the
+  header names it and leads to the settings; it can be closed and returns with the next login, or when the app
+  is opened 12 hours later.
+- After that day the notice stays, and the administration (accounts, reset links, reports, backups) is closed
+  until two-factor authentication is on. The admin's own spaces and links keep working, so nobody is locked out.
+- The time is given once. Turning two-factor authentication off later, or having it reset (*Reset 2FA* in the
+  accounts list, `ragbag reset-2fa <username>` on the server), closes the administration at once until it is on
+  again.
+- Admins who only sign in with [single sign-on](single-sign-on.md) and have no password are left to their
+  provider.
+
+It is off by default and worth turning on for an instance that is reachable from the internet.
 
 ## Dead links
 
